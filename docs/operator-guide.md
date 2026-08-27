@@ -19,7 +19,13 @@
 
 - client-owned data store for compliance documents
 - clear provenance (official MEXT source citation) for every
-  requirement surfaced
+  requirement surfaced — the citable set is [`../facts.edn`](../facts.edn),
+  re-fetched from the live authority by `nbb scripts/verify-facts.cljs`. A
+  requirement whose source is not in that register has no provenance here,
+  and a green run of the verifier is the evidence that the ones in it still
+  resolve. Read the register's header before adding an entry: on
+  `www.mext.go.jp` a dead citation answers 200, and the same page id under
+  `.htm` and `.html` is two different documents
 - approval workflow for any filing, registration, or compliance-program
   submission
 - named referral relationship with Japan-licensed counsel or a registered

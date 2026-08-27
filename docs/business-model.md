@@ -39,7 +39,12 @@
   and filing on the client's behalf beyond checklist/draft assistance
   routes to Japan-licensed counsel or a registered agent
 - every requirement cites the official MEXT source or
-  regulation, never invented
+  regulation, never invented — the permitted set is
+  [`../facts.edn`](../facts.edn), and "invented" is decidable against it
+  rather than left to judgement. Correcting a HARD hold means correcting it
+  to an entry in that register, or extending the register against the
+  authority and letting `nbb scripts/verify-facts.cljs` confirm the new
+  entry resolves
 
 ## Boundary with adjacent actors (read before forking)
 
