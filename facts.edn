@@ -1,0 +1,594 @@
+;; Regulatory source register for JPN-MEXT research-grant (科研費) and
+;; school-accreditation (設置認可・認証評価) compliance.
+;;
+;; README.md says: every regulatory claim must cite the official MEXT source.
+;; docs/business-model.md makes a fabricated regulatory-requirement claim a
+;; hold that must be corrected against a cited source first.
+;;
+;; Until this file existed there was no such list. The documents required a
+;; citation against a set that did not exist, so nothing in this repository
+;; could tell a real citation from an invented one. This is that list.
+;;
+;; Shape is tx-data (a vector of entity maps), like every other EDN corpus in
+;; this workspace, so it loads with
+;;   (d/transact conn (edn/read-string (slurp "facts.edn")))
+;; :source/id is the join key. A regulation not in this table has NO
+;; spec-basis for this repository -- extend the table, never invent an id, a
+;; law id, or a URL.
+;;
+;; VERIFIED BY `nbb scripts/verify-facts.cljs`, which re-fetches every entry
+;; from the live authority. Each entry carries a :source/verify tag naming
+;; WHICH check establishes it. The checks are NOT interchangeable, and the
+;; reasons are the main thing this file has to teach.
+;;
+;; Everything below was measured against these hosts on 2026-08-27. The
+;; sibling registers in this cohort are written against other agencies and
+;; their host notes do not transfer -- this one is www.mext.go.jp, which is
+;; wrong in ways that are its own.
+;;
+;; ── THE SAME NUMERIC PAGE ID UNDER TWO EXTENSIONS IS TWO DIFFERENT
+;;    DOCUMENTS, AND BOTH ANSWER 200
+;;
+;; Measured 2026-08-27:
+;;
+;;   /a_menu/shinkou/hojyo/1412385_00004.htm    200  24488 B
+;;     令和2年度科学研究費助成事業（新学術領域研究（研究領域提案型））に係る中間・事後評価について
+;;   /a_menu/shinkou/hojyo/1412385_00004.html   200  23829 B
+;;     学術変革領域研究（B）リンク集
+;;
+;; Two unrelated documents. Not a duplicate, not a redirect, not a canonical
+;; pair -- different content at the same numeric id, separated only by one
+;; character of file extension.
+;;
+;; The reason this matters more than it looks: they are on the SAME TOPIC, so
+;; a needle chosen for topic relevance passes on both.
+;;
+;;   科学研究費      on .htm   on .html
+;;   新学術領域研究   on .htm   on .html
+;;   研究領域提案型   on .htm   on .html
+;;   中間・事後評価   on .htm   NOT on .html
+;;
+;; So an author who drops, guesses or normalises the extension retrieves a
+;; different document, at 200, with a plausible MEXT title, in the right
+;; subject area, and a topic-keyword check calls it verified. Nothing about
+;; the response says the citation moved.
+;;
+;; This is why every :page/must-contain in this register was chosen to be
+;; specific to its own document rather than to its subject, and why
+;; :page/title is asserted exactly. The pair above is kept in the register as
+;; a live control, and the verifier re-proves the collision every run: if
+;; .html ever stops being a different document, this note is stale and the
+;; run REFUSES rather than quietly resting on it.
+;;
+;; Not a general rule about extensions on this host, either --
+;; main5_a5.html is a 404 while main5_a5.htm is the 科研費 page. Whether a
+;; path answers at both extensions is per-path and cannot be normalised.
+;;
+;; ── A DEAD CITATION ANSWERS 200 WITH A META REFRESH, AND HTTP CANNOT SEE IT
+;;
+;; Many /a_menu/**/index.htm paths on this host are not pages. They are
+;; 1,430-byte stubs whose whole content is
+;;
+;;   <META http-equiv="Refresh" content="0;URL=main5_a5.htm">
+;;
+;; Status 200. No Location header. `curl -L` does not follow it and neither
+;; does fetch(url, {redirect: follow}) -- meta refresh is an HTML instruction,
+;; not an HTTP one. So a status check passes, a redirect check sees nothing to
+;; follow, and the recorded URL is not where the content is.
+;;
+;; Measured 2026-08-27, two of them:
+;;
+;;   /a_menu/shinkou/hojyo/index.htm  200 1430 B  -> main5_a5.htm  -> 200
+;;   /a_menu/koutou/ninka/index.htm   200 1430 B  -> main3_a3.htm  -> 404
+;;
+;; Same status, same byte count, same title 文部科学省, same encoding. The
+;; only difference between a working citation and a dead one is behind a
+;; refresh target that HTTP never reports. The second is a live dangling
+;; citation: 200 OK on a path whose destination has been gone since at least
+;; the 2023 Last-Modified the stub still carries.
+;;
+;; Both are registered, as :meta-refresh-stub, precisely because they are a
+;; matched pair -- a check that only saw the working one could not tell
+;; whether it was checking anything.
+;;
+;; ── THOSE STUBS ARE SHIFT_JIS, AND THE HOST NEVER SAYS SO
+;;
+;; www.mext.go.jp sends `Content-Type: text/html` with NO charset parameter,
+;; on every page, and sets X-Content-Type-Options: nosniff. Encoding is
+;; declared -- when it is declared at all -- inside the document.
+;;
+;;   /a_menu/shinkou/hojyo/main5_a5.htm   <meta charset=UTF-8>   utf-8
+;;   /a_menu/koutou/ninka/index.htm       no charset at all      shift_jis
+;;
+;; So encoding is per-page on one host, and the transport layer never carries
+;; the answer.
+;;
+;; The consequence is the failure this whole file exists to prevent, in its
+;; quietest form. Response.text() decodes as UTF-8. On a Shift_JIS page every
+;; Japanese needle turns to replacement characters, so it CANNOT match -- and
+;; the obvious verifier reports :needle-missing, which is a claim that the
+;; page no longer says what the register says it says. It says no such thing.
+;; The verifier could not read it.
+;;
+;; A run that could not read a page must not be able to produce the same
+;; output as a run that read it and found a discrepancy. Page bodies are
+;; therefore decoded with a FATAL UTF-8 decoder, and a body that is not valid
+;; UTF-8 is REFUSED (exit 2), never failed. The stubs, which are known to be
+;; Shift_JIS, are decoded as Shift_JIS by their own check -- and that check
+;; asserts they are still NOT valid UTF-8, so that a stub re-encoded upstream
+;; is reported rather than absorbed.
+;;
+;; ── THE 404 BODY IS SMALL HERE, WHICH IS NOT SOMETHING TO ASSUME
+;;
+;; www.mext.go.jp answers a missing page with status 404, title
+;; 404error：文部科学省, and a body of 5,794 bytes carrying almost no site
+;; navigation -- 1,488 characters of text. Measured against it:
+;;
+;;   文部科学省     PRESENT  <- the ministry name is useless as a needle
+;;   サイトマップ    PRESENT
+;;   大学          absent
+;;   教育          absent
+;;   科学研究費助成事業 absent
+;;   設置認可       absent
+;;
+;; So subject-specific needles do discriminate on this host. That is a
+;; measurement, not a property of government sites, and it is the opposite of
+;; what a sibling register in this cohort found on its own agency's host,
+;; where 65 KB of chrome put the section headings on the 404. The verifier
+;; re-tests every needle against the live 404 body each run rather than
+;; trusting this paragraph, because a site redesign that puts navigation back
+;; on the 404 would silently turn these checks into constants.
+;;
+;; ── TWO PAGE HOSTS, WHICH DO NOT BEHAVE ALIKE
+;;
+;; 科研費 is administered by JSPS, not by the ministry, so the citation
+;; surface for this repository spans two hosts, and they differ in exactly the
+;; property the checks above depend on:
+;;
+;;   www.mext.go.jp   404 / 404error：文部科学省       charset NOT in header
+;;   www.jsps.go.jp   404 / 該当ページがありません       charset IS in header
+;;
+;; Each page entry names its own host and its needle is tested against THAT
+;; host's 404 body. A single missing-page body shared across both would test
+;; the JSPS needles against the ministry's chrome and prove nothing.
+;;
+;; ── THE MINISTRY CITES JSPS OVER PLAIN HTTP
+;;
+;; The 科研費 page links to http://www.jsps.go.jp/j-grantsinaid/index.html.
+;; That 301s to https, so it resolves -- but the citation the ministry
+;; publishes is the cleartext one, and it is recorded as :page/via so the
+;; upgrade is asserted rather than silently absorbed by a following client.
+;;
+;; ── STATUTES ARE RESOLVED AT THE API, NOT AT THE SEARCH UI
+;;
+;; laws.e-gov.go.jp/api/2/law_data/<id> returns 404 for an unknown id and 200
+;; with full text for a known one, including repealed ones. That is the only
+;; surface here that can tell a real law id from a fabricated one.
+;;
+;; repeal_status is the STRING None for a law in force -- four characters
+;; inside quotes, truthy in every language this workspace uses. Read with
+;; truthiness it marks every law repealed; compared to nil it marks every law
+;; in force. Both fail silently, in opposite directions, and both look like a
+;; working check. It is compared against the literal tokens, and
+;; 416M60000480001 -- a MEXT/METI joint ordinance repealed 2019-04-01, still
+;; served at 200 with its full text -- is kept in the register, marked, as the
+;; live control proving the comparison still discriminates.
+;;
+;; Every :statute/law-id here was read back from the API. None was assembled
+;; from era, year and number: 科学技術・イノベーション基本法 is
+;; 407AC1000000130, and the AC1 segment marking a member-submitted Act is not
+;; derivable from anything on the face of the citation.
+
+[;; ── HOSTS ──────────────────────────────────────────────────────────────
+ ;; Declared per host because they do not behave alike, and a check written
+ ;; against one of them is wrong about the others. Measured at run time, not
+ ;; read off this register.
+
+ {:host/name "www.mext.go.jp"
+  :host/kind :page
+  :host/charset-in-header? false
+  :host/missing-status 404
+  :host/missing-title "404error：文部科学省"
+  :host/missing-probe "https://www.mext.go.jp/a_menu/shinkou/hojyo/"
+  :host/extension-collision-htm
+  "https://www.mext.go.jp/a_menu/shinkou/hojyo/1412385_00004.htm"
+  :host/extension-collision-html
+  "https://www.mext.go.jp/a_menu/shinkou/hojyo/1412385_00004.html"
+  :host/note
+  "Honest 404 (status AND distinctive title), and a small one -- the site
+   chrome is not on it, so subject-specific needles discriminate here.
+   Sends no charset in the header on any page, so encoding is per-page and
+   only the document declares it. Serves two different documents at the same
+   numeric page id under .htm and .html; the collision probe above asserts
+   that this is still true, because the exact-title checks in this file exist
+   to catch it."
+  :host/measured "2026-08-27"}
+
+ {:host/name "www.jsps.go.jp"
+  :host/kind :page
+  :host/charset "utf-8"
+  :host/charset-in-header? true
+  :host/missing-status 404
+  :host/missing-title "該当ページがありません"
+  :host/missing-probe "https://www.jsps.go.jp/j-grantsinaid/"
+  :host/note
+  "The body that actually administers 科研費, so half this repository's
+   citation surface is here and not on the ministry. Differs from
+   www.mext.go.jp in the one property the needle checks depend on: it does
+   declare charset in the header. Registered separately, and its needles are
+   tested against ITS 404 body, because sharing a missing-page body across
+   two hosts would test each host's needles against the other's chrome."
+  :host/measured "2026-08-27"}
+
+ {:host/name "laws.e-gov.go.jp"
+  :host/kind :statute-api
+  :host/api-base "https://laws.e-gov.go.jp/api/2/law_data/"
+  :host/missing-status 404
+  :host/live-repeal-token "None"
+  :host/repeal-tokens ["Repeal" "LossOfEffectiveness"]
+  :host/note
+  "The surface that discriminates a real law id from a fabricated one: 404
+   for an unknown id, 200 with full text for a known one, INCLUDING repealed
+   ones -- see :statute/repealed?. Both repeal tokens are observed in the
+   corpus this register draws from, so the token set is not hypothetical."
+  :host/measured "2026-08-27"}
+
+ ;; ── STATUTES: THE ACCREDITATION SIDE ───────────────────────────────────
+ ;; What makes a university a university, who authorises one, and what an
+ ;; established institution stays subject to afterwards.
+
+ {:source/id :law/school-education
+  :source/verify :statute-api
+  :source/role "The Act the whole accreditation regime hangs from. Establishes
+                what a 大学 is, that establishing one requires the Minister's
+                authorisation, and (art. 109) the periodic 認証評価 duty every
+                established institution carries thereafter."
+  :statute/law-id "322AC0000000026"
+  :statute/title "学校教育法"
+  :statute/law-num "昭和二十二年法律第二十六号"
+  :statute/kind "Act"
+  :statute/promulgated "1947-03-31"
+  :statute/repealed? false}
+
+ {:source/id :law/university-standards
+  :source/verify :statute-api
+  :source/role "大学設置基準 -- the operative standards an application is
+                actually measured against: faculty numbers, credits, floor
+                area, curriculum. The single instrument a setting-up operator
+                spends the most time inside."
+  :statute/law-id "331M50000080028"
+  :statute/title "大学設置基準"
+  :statute/law-num "昭和三十一年文部省令第二十八号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "1956-10-22"
+  :statute/repealed? false}
+
+ {:source/id :law/school-education-rules
+  :source/verify :statute-api
+  :source/role "学校教育法施行規則 -- the filing procedure and the forms.
+                Where the Act says authorisation is required, this says what
+                is submitted and when."
+  :statute/law-id "322M40000080011"
+  :statute/title "学校教育法施行規則"
+  :statute/law-num "昭和二十二年文部省令第十一号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "1947-05-23"
+  :statute/repealed? false}
+
+ {:source/id :law/school-education-order
+  :source/verify :statute-api
+  :source/role "学校教育法施行令 -- the Cabinet Order layer, including which
+                matters are delegated to the Minister and which stay with the
+                prefecture."
+  :statute/law-id "328CO0000000340"
+  :statute/title "学校教育法施行令"
+  :statute/law-num "昭和二十八年政令第三百四十号"
+  :statute/kind "CabinetOrder"
+  :statute/promulgated "1953-10-31"
+  :statute/repealed? false}
+
+ {:source/id :law/private-schools
+  :source/verify :statute-api
+  :source/role "私立学校法 -- the 学校法人 itself: incorporation, governance,
+                the board, and the disclosure duties. An operator setting up a
+                private institution meets this before it meets 大学設置基準,
+                because the corporation must exist to apply."
+  :statute/law-id "324AC0000000270"
+  :statute/title "私立学校法"
+  :statute/law-num "昭和二十四年法律第二百七十号"
+  :statute/kind "Act"
+  :statute/promulgated "1949-12-15"
+  :statute/repealed? false}
+
+ {:source/id :law/evaluation-criteria
+  :source/verify :statute-api
+  :source/role "The細目 ordinance under 学校教育法 art. 110(2): the criteria an
+                evaluation body must satisfy to be certified, and therefore
+                the standards an institution is evaluated against."
+  :statute/law-id "416M60000080007"
+  :statute/title "学校教育法第百十条第二項に規定する基準を適用するに際して必要な細目を定める省令"
+  :statute/law-num "平成十六年文部科学省令第七号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "2004-03-12"
+  :statute/repealed? false}
+
+ {:source/id :law/evaluation-body-procedure
+  :source/verify :statute-api
+  :source/role "The 2024 ordinance on how an evaluation body applies for and
+                notifies its certification. The newest instrument in this
+                register, and the one most likely to move next."
+  :statute/law-id "506M60000080034"
+  :statute/title "認証評価機関の認証の申請及び届出に係る手続等に関する規則"
+  :statute/law-num "令和六年文部科学省令第三十四号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "2024-12-13"
+  :statute/repealed? false}
+
+ {:source/id :law/degree-rules
+  :source/verify :statute-api
+  :source/role "学位規則 -- what a degree is and the conditions for conferring
+                one. Part of what an institution is authorised to do at all,
+                and a recurring subject of 認証評価 findings."
+  :statute/law-id "328M50000080009"
+  :statute/title "学位規則"
+  :statute/law-num "昭和二十八年文部省令第九号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "1953-04-01"
+  :statute/repealed? false}
+
+ ;; ── STATUTES: THE RESEARCH-GRANT SIDE ──────────────────────────────────
+ ;; 科研費 is a 補助金 before it is anything else. The obligations that
+ ;; actually bite a recipient -- application accuracy, permitted use,
+ ;; reporting, rescission, return with interest, criminal liability -- are in
+ ;; the general subsidy statute, not in any 科研費-specific document. A
+ ;; checklist that cites only the grant programme has omitted the law.
+
+ {:source/id :law/subsidy-act
+  :source/verify :statute-api
+  :source/role "補助金適正化法. The Act that makes a false application, a
+                diverted use, or an unreported change into an offence rather
+                than a programme irregularity. The baseline every 科研費
+                condition is an application of."
+  :statute/law-id "330AC0000000179"
+  :statute/title "補助金等に係る予算の執行の適正化に関する法律"
+  :statute/law-num "昭和三十年法律第百七十九号"
+  :statute/kind "Act"
+  :statute/promulgated "1955-08-27"
+  :statute/repealed? false}
+
+ {:source/id :law/subsidy-order
+  :source/verify :statute-api
+  :source/role "The Cabinet Order under 適正化法 -- the operative periods,
+                thresholds and procedural detail a recipient is measured
+                against."
+  :statute/law-id "330CO0000000255"
+  :statute/title "補助金等に係る予算の執行の適正化に関する法律施行令"
+  :statute/law-num "昭和三十年政令第二百五十五号"
+  :statute/kind "CabinetOrder"
+  :statute/promulgated "1955-09-26"
+  :statute/repealed? false}
+
+ {:source/id :law/jsps-act
+  :source/verify :statute-api
+  :source/role "Establishes JSPS and fixes its remit. The body an applicant
+                actually files with for most 科研費 categories is this
+                corporation, not the ministry -- which is why half the page
+                register below is on www.jsps.go.jp."
+  :statute/law-id "414AC0000000159"
+  :statute/title "独立行政法人日本学術振興会法"
+  :statute/law-num "平成十四年法律第百五十九号"
+  :statute/kind "Act"
+  :statute/promulgated "2002-12-13"
+  :statute/repealed? false}
+
+ {:source/id :law/mext-act
+  :source/verify :statute-api
+  :source/role "文部科学省設置法 -- the ministry's own remit, and the basis on
+                which this repository's counterparty can authorise an
+                institution or administer a grant at all. organization.edn's
+                head-role 文部科学大臣 is this Act's office."
+  :statute/law-id "411AC0000000096"
+  :statute/title "文部科学省設置法"
+  :statute/law-num "平成十一年法律第九十六号"
+  :statute/kind "Act"
+  :statute/promulgated "1999-07-16"
+  :statute/repealed? false}
+
+ {:source/id :law/sti-basic
+  :source/verify :statute-api
+  :source/role "The framework Act for science, technology and innovation
+                policy -- the statutory basis for public research funding as a
+                programme. Member-submitted, which is why its id carries AC1;
+                see the note in the header about ids that cannot be
+                assembled."
+  :statute/law-id "407AC1000000130"
+  :statute/title "科学技術・イノベーション基本法"
+  :statute/law-num "平成七年法律第百三十号"
+  :statute/kind "Act"
+  :statute/promulgated "1995-11-15"
+  :statute/repealed? false
+  :statute/id-not-derivable
+  "407AC0000000130, the id built from era+year+number the way the other Acts
+   in this file are built, is not this law. The AC1 segment marks a
+   member-submitted Act and nothing on the face of the citation says which a
+   given law is. Looked up, not assembled."}
+
+ ;; ── REPEALED, AND KEPT ─────────────────────────────────────────────────
+
+ {:source/id :law/tlo-rules-repealed
+  :source/verify :statute-api
+  :source/role "NOT a live obligation. Repealed 2019-04-01. A joint
+                MEXT/METI ordinance on transferring university research
+                results to industry -- exactly the kind of citation an
+                operator working from older research-administration paperwork
+                will meet, and needs to be told is dead rather than finding
+                absent. Also the live control proving the repeal check still
+                discriminates: e-Gov serves this at 200 with its full text,
+                like every statute above."
+  :statute/law-id "416M60000480001"
+  :statute/title "大学等における技術に関する研究成果の民間事業者への移転の促進に関する法律施行規則"
+  :statute/law-num "平成十六年文部科学省・経済産業省令第一号"
+  :statute/kind "MinisterialOrdinance"
+  :statute/promulgated "2004-03-30"
+  :statute/repealed? true}
+
+ ;; ── PAGES ──────────────────────────────────────────────────────────────
+ ;; :page/host names which host's 404 body the needle is tested against.
+ ;; :page/must-contain was chosen to be specific to the document rather than
+ ;; to its subject -- see the extension-collision note in the header, where a
+ ;; subject-level needle passes on the wrong document.
+
+ {:source/id :page/mext-home
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "The URL organization.edn records as the official site.
+                Registered so this repository's own recorded entry point is
+                re-checked rather than assumed."
+  :page/url "https://www.mext.go.jp/"
+  :page/title "文部科学省"
+  :page/must-contain "新着情報"
+  :page/needle-note
+  "文部科学省 itself is on this host's 404 body and cannot be used. So is
+   サイトマップ. The ministry's own name is not evidence that a ministry page
+   is alive."}
+
+ {:source/id :page/kakenhi
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "科学研究費助成事業（科研費）. The ministry-side landing page for
+                the grant programme this repository advises on, and the page
+                that links to JSPS for the parts the ministry does not
+                administer."
+  :page/url "https://www.mext.go.jp/a_menu/shinkou/hojyo/main5_a5.htm"
+  :page/title "科学研究費助成事業－科研費－：文部科学省"
+  :page/must-contain "科学研究費助成事業"
+  :page/needle-note
+  "main5_a5.html -- the same path with the other extension -- is a 404 on
+   this host, while other paths answer at both. Extension behaviour is
+   per-path here and this URL is recorded as it resolves."}
+
+ {:source/id :page/ninka-system
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "大学の設置認可・届出制度. The core accreditation page: which
+                changes need authorisation, which need only notification, and
+                which need neither. The primary source behind this
+                repository's setting-up checklist."
+  :page/url "https://www.mext.go.jp/a_menu/koutou/ninka/1368921.htm"
+  :page/title "大学の設置認可・届出制度：文部科学省"
+  :page/must-contain "大学設置・学校法人審議会"}
+
+ {:source/id :page/ninka-status
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "大学の設置認可申請・届出の状況について. Where applications and
+                their outcomes are published -- the page an operator checks to
+                see how comparable applications were treated."
+  :page/url "https://www.mext.go.jp/a_menu/koutou/ninka/jyoukyou.htm"
+  :page/title "大学の設置認可申請・届出の状況について：文部科学省"
+  :page/must-contain "設置認可申請"}
+
+ {:source/id :page/hyouka-system
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "認証評価制度. The continuing duty under 学校教育法 art. 109:
+                which bodies are certified, on what cycle, and against which
+                criteria -- the ordinances registered above as
+                :law/evaluation-criteria and :law/evaluation-body-procedure."
+  :page/url "https://www.mext.go.jp/a_menu/koutou/daigaku/04052801/index_00002.htm"
+  :page/title "認証評価制度：文部科学省"
+  :page/must-contain "認証評価機関"}
+
+ {:source/id :page/setchi-kijun-revision
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "令和4年度大学設置基準等の改正について. The most recent structural
+                revision of 大学設置基準, and the page that explains what an
+                already-established institution has to change. A standards
+                citation that predates this is not wrong about the ordinance
+                id but may be wrong about the requirement."
+  :page/url "https://www.mext.go.jp/a_menu/koutou/daigaku/04052801/index_00001.htm"
+  :page/title "令和4年度大学設置基準等の改正について：文部科学省"
+  :page/must-contain "大学設置基準"}
+
+ {:source/id :page/extension-collision-control
+  :source/verify :page
+  :page/host "www.mext.go.jp"
+  :source/role "NOT a citation this repository relies on. This is the .htm half
+                of the extension-collision pair described in the header, kept
+                as a live control: the .html at the same numeric id is a
+                different document that shares this one's subject keywords.
+                Its needle is deliberately the one phrase that separates the
+                two, so that the pair keeps proving exact-title checking is
+                load-bearing on this host."
+  :page/url "https://www.mext.go.jp/a_menu/shinkou/hojyo/1412385_00004.htm"
+  :page/title "令和2年度科学研究費助成事業（新学術領域研究（研究領域提案型））に係る中間・事後評価について：文部科学省"
+  :page/must-contain "中間・事後評価"
+  :page/needle-note
+  "科学研究費, 新学術領域研究 and 研究領域提案型 are all on BOTH documents.
+   中間・事後評価 is on this one only."}
+
+ {:source/id :page/jsps-kakenhi
+  :source/verify :page
+  :page/host "www.jsps.go.jp"
+  :source/role "科学研究費助成事業（科研費）at JSPS -- the body that actually
+                runs the application, review and disbursement for most
+                categories. The other half of this repository's citation
+                surface, and the reason two page hosts are registered."
+  :page/url "https://www.jsps.go.jp/j-grantsinaid/"
+  :page/via "http://www.jsps.go.jp/j-grantsinaid/index.html"
+  :page/via-lands-at "https://www.jsps.go.jp/j-grantsinaid/index.html"
+  :page/redirects? true
+  :page/title "科学研究費助成事業（科研費）｜日本学術振興会"
+  :page/must-contain "公募情報"
+  :page/needle-note
+  "The via-path is the cleartext http:// URL the ministry own 科研費 page
+   publishes for this. It 301s to https, so a following client never notices
+   that the published citation is not the one that answers.
+
+   :page/via-lands-at is recorded SEPARATELY from :page/url, and is not the
+   same string. The 301 is a scheme upgrade that preserves the path, so the
+   via lands at .../index.html while the URL this register cites is the
+   directory .../ -- asserting that the via lands on :page/url would be
+   asserting something this host does not do, and the check would fail on a
+   redirect that is working exactly as recorded.
+
+   The two spellings ARE the same document here: measured 2026-08-27, /
+   and /index.html are byte-identical (sha1 e7163bac...). That is worth
+   stating next to the header note about www.mext.go.jp, where two spellings
+   of one page id are two DIFFERENT documents. Two hosts, both serving one
+   resource at two URLs, opposite meanings. Neither can be inferred."}
+
+ ;; ── META-REFRESH STUBS ─────────────────────────────────────────────────
+ ;; 200 OK, no Location header, Shift_JIS, and the destination is inside the
+ ;; HTML. A matched pair: identical at the HTTP layer, opposite in truth.
+
+ {:source/id :stub/kakenhi-index
+  :source/verify :meta-refresh-stub
+  :stub/host "www.mext.go.jp"
+  :source/role "The stub an author lands on by trimming a 科研費 URL back to
+                its directory. Resolves. Registered as the working half of the
+                pair, so the dangling half below is a discrimination rather
+                than a constant."
+  :stub/url "https://www.mext.go.jp/a_menu/shinkou/hojyo/index.htm"
+  :stub/refresh-target "main5_a5.htm"
+  :stub/resolves-to "https://www.mext.go.jp/a_menu/shinkou/hojyo/main5_a5.htm"
+  :stub/target-status 200
+  :stub/encoding "shift_jis"}
+
+ {:source/id :stub/ninka-index
+  :source/verify :meta-refresh-stub
+  :stub/host "www.mext.go.jp"
+  :source/role "The same trim applied to the 設置認可 section, and a live
+                dangling citation: 200 OK on a path whose refresh target has
+                been a 404 for years. Byte-for-byte the same size as the
+                working stub above, same title, same status, same encoding.
+                Anything that checks citations at the HTTP layer calls this
+                page healthy."
+  :stub/url "https://www.mext.go.jp/a_menu/koutou/ninka/index.htm"
+  :stub/refresh-target "main3_a3.htm"
+  :stub/resolves-to "https://www.mext.go.jp/a_menu/koutou/ninka/main3_a3.htm"
+  :stub/target-status 404
+  :stub/encoding "shift_jis"
+  :stub/note
+  "Do not cite this URL. The 設置認可 material is at :page/ninka-system."}]

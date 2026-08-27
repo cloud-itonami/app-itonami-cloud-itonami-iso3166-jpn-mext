@@ -51,7 +51,42 @@ set — it always requires human sign-off (mirrors `cloud-itonami-M6910`'s
 - **Not legal or tax advice.** Every regulatory claim must cite the
   official MEXT source and route final filings to
   Japan-licensed counsel or a registered agent where the law requires
-  licensed representation.
+  licensed representation. The set of sources a claim may cite is
+  [`facts.edn`](facts.edn) — see below.
+
+## Regulatory source register
+
+[`facts.edn`](facts.edn) is the list of sources this repository is allowed to
+cite: 14 statutes at e-Gov, 8 pages across MEXT and JSPS, and 2 meta-refresh
+stubs registered as traps rather than citations. A regulation not in this
+table has no spec-basis here. Extend the table; never invent an id, a law id,
+or a URL.
+
+```bash
+nbb scripts/verify-facts.cljs    # re-fetch every entry from the live authority
+nbb scripts/break-tests.cljs     # prove the verifier reports each break for its own reason
+```
+
+`verify-facts.cljs` exits **0** when every entry agreed, **1** when the
+register is wrong about the world, and **2** when the run could not answer.
+The third code is the point: on `www.mext.go.jp` a page served in Shift_JIS
+with no charset in the header decodes to replacement characters, every
+Japanese needle then fails to match, and the obvious verifier reports that the
+page changed. It did not. The page was not read. Those two outcomes must not
+produce the same output, so an unreadable body REFUSES rather than fails.
+
+Three things this host does that a citation check has to survive, all measured
+2026-08-27 and documented at the top of `facts.edn`:
+
+- **The same numeric page id under `.htm` and `.html` is two different
+  documents**, both answering 200, sharing each other's subject keywords.
+  Only the exact title separates them.
+- **A dead citation answers 200 with a meta refresh**, which is HTML rather
+  than HTTP — no `Location`, nothing for a redirect check to follow. Two such
+  stubs are byte-identical in size, title, status and encoding; one resolves
+  and one has pointed at a 404 for years.
+- **Encoding is per-page and the header never says**, so decoding is a
+  decision each check makes for itself.
 
 ## Capability layer
 
