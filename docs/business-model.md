@@ -43,7 +43,7 @@
   [`../facts.edn`](../facts.edn), and "invented" is decidable against it
   rather than left to judgement. Correcting a HARD hold means correcting it
   to an entry in that register, or extending the register against the
-  authority and letting `nbb scripts/verify-facts.cljk` confirm the new
+  authority and letting `kbb --backend sci scripts/verify-facts.cljk` confirm the new
   entry resolves
 
 ## Boundary with adjacent actors (read before forking)

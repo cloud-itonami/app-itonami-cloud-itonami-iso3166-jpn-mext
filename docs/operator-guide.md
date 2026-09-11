@@ -20,7 +20,7 @@
 - client-owned data store for compliance documents
 - clear provenance (official MEXT source citation) for every
   requirement surfaced — the citable set is [`../facts.edn`](../facts.edn),
-  re-fetched from the live authority by `nbb scripts/verify-facts.cljk`. A
+  re-fetched from the live authority by `kbb --backend sci scripts/verify-facts.cljk`. A
   requirement whose source is not in that register has no provenance here,
   and a green run of the verifier is the evidence that the ones in it still
   resolve. Read the register's header before adding an entry: on

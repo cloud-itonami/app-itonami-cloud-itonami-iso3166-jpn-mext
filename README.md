@@ -63,8 +63,8 @@ table has no spec-basis here. Extend the table; never invent an id, a law id,
 or a URL.
 
 ```bash
-nbb scripts/verify-facts.cljk    # re-fetch every entry from the live authority
-nbb scripts/break-tests.cljk     # prove the verifier reports each break for its own reason
+kbb --backend sci scripts/verify-facts.cljk    # re-fetch every entry from the live authority
+kbb --backend sci scripts/break-tests.cljk     # prove the verifier reports each break for its own reason
 ```
 
 `verify-facts.cljs` exits **0** when every entry agreed, **1** when the
