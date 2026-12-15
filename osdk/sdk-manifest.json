@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166JpnMext",
+  "ontologySha256": "7512bd2f456718ebab83c0be693b1e7fdce389eb999cfadd6168428f8efb2bf6",
+  "ontologyMetadataSha256": "fd76c79eb78c4067beb66f593df72702f086b16b0d8f0dc6b5a7481180022bc8",
+  "sdkTreeSha256": "a761e5c205e79a5674d19876a9466ebe4173bebfbefdb86096381d2eebaff191",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "043f6d97e91f518ef8963ff2fc14d9e659b4c7bd08b0274ff73c61dabd6ca49f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4086c84da294159f38ea7b18b7dc0e1a9d74584c2a9f77df4a2496a7bb398cc5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "911232c1fd823ee394da21c9df8551bb63453049ea0c79825f16c622f9446760"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateEligibilityAssessment.ts",
+      "sha256": "bed20b9c5b334ce51cedca1ab36a509006847a89a592d949fe7bb6b7b397aef2"
+    },
+    {
+      "path": "sdk/ontology/actions/publishGovernancePolicy.ts",
+      "sha256": "b49db0182b522a27d23221b4931f78d358db7408df36ae3808c433669757b013"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPublicSpendEntry.ts",
+      "sha256": "ff00773fd2b660c487d91e4d4eee4e1bb456f63f8e6ba197ff3975e41aa2e63e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorEntity.ts",
+      "sha256": "abdc173bb16c8b5a1de117a543629993730085783e81c82cbbb2b20c12207665"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAccreditationRuleStatus.ts",
+      "sha256": "316adcfd733ced2ca4291c55f975112da092fc956ab827f79abb12ca91d04742"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "80387cf03173a7a76266d52cb94f6afe65b778f563cbb5e9cc3aff13396e8290"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "25d8f0d688a1dc9e7599755654a84e098d8867b64c617df5316aedaeebb5caec"
+    },
+    {
+      "path": "sdk/ontology/objects/AccreditationRule.ts",
+      "sha256": "8e7fd99276a23984191036a546bf3b4f35f1031076b5d599dd3427902d08b897"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAssessment.ts",
+      "sha256": "3fbf46c7ff6db74e8a3a4c27b4f3bfc5837883ee15cb59bbe7e84a32782cc04e"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePolicy.ts",
+      "sha256": "6113c171243fdd9d961814c6c53f4cdc4fa5b9f48a412ce7aab99d5f862863f3"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorEntity.ts",
+      "sha256": "7c6c64a91f0b8890d431f112ea10cff65d698bbed1bd1cacbe0fba5833796c32"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicSpendRecord.ts",
+      "sha256": "532756b615ea066b3d71a307551eb9998fd42cc86b5d20cb349db2653078ac30"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchGrantProgram.ts",
+      "sha256": "129c8add79470cb2e6b96200a892ece07aa4dca30515cb97f89addb1e3a2a294"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mext
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mextresearcheducationcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mext")
+  (:iri-base "https://itonami.cloud/ns/mext-research-education-compliance#")
+
+  (class :mext-research-education-compliance/ResearchGrantProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/programCode :mext-research-education-compliance/programNameJa :mext-research-education-compliance/programNameEn :mext-research-education-compliance/fiscalYear :mext-research-education-compliance/totalBudgetYen :mext-research-education-compliance/isActive])
+    (:invariant "An OperatorEntity is eligible for a ResearchGrantProgram only if hasResearchActivity or hasEducationActivity is true and the program isActiv")
+    (:meaning "Domain concept governing whether an operator qualifies for a MEXT research-grant program based on legal form, activity type, and fiscal-year"))
+
+  (class :mext-research-education-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/legalForm :mext-research-education-compliance/incorporationDate :mext-research-education-compliance/iso3166CountryCode :mext-research-education-compliance/hasResearchActivity :mext-research-education-compliance/hasEducationActivity :mext-research-education-compliance/annualRevenueYen])
+    (:invariant "Every AccreditationRule with isMandatory=true must be satisfied by the OperatorEntity before a ComplianceAssessment can yield isEligible=tru")
+    (:meaning "Domain concept ensuring that operators delivering education- or research-adjacent public contracts meet all mandatory MEXT accreditation rul"))
+
+  (class :mext-research-education-compliance/AccreditationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/ruleCode :mext-research-education-compliance/ruleDescriptionJa :mext-research-education-compliance/ruleDescriptionEn :mext-research-education-compliance/effectiveDate :mext-research-education-compliance/reviewIntervalMonths :mext-research-education-compliance/isMandatory])
+    (:invariant "Every PublicSpendRecord must have a non-null auditLedgerRef and a valid recipientEntityId linking to an OperatorEntity.")
+    (:meaning "Domain concept enforcing audit-ledger traceability for all MEXT-administered public expenditures."))
+
+  (class :mext-research-education-compliance/ComplianceAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/assessmentDate :mext-research-education-compliance/overallScore :mext-research-education-compliance/findingsCount :mext-research-education-compliance/isEligible :mext-research-education-compliance/riskLevel :mext-research-education-compliance/reviewerNotes])
+    (:invariant "A ComplianceAssessment can only be created by an action targeting the Research & Education Compliance Governor role as defined in an active")
+    (:meaning "Domain concept defining the scope and authority of the Research & Education Compliance Governor within the MEXT compliance domain."))
+
+  (class :mext-research-education-compliance/PublicSpendRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/spendDate :mext-research-education-compliance/amountYen :mext-research-education-compliance/recipientEntityId :mext-research-education-compliance/programCode :mext-research-education-compliance/isAudited :mext-research-education-compliance/auditLedgerRef])
+    (:invariant "All OperatorEntity records must have iso3166CountryCode equal to 'JPN' and all program references must resolve within the MEXT agency taxono")
+    (:meaning "Domain concept scoping all ontology artifacts to the JPN-MEXT ISO 3166 agency-level identifier under the cloud-itonami-iso3166-jpn country c"))
+
+  (class :mext-research-education-compliance/GovernancePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:mext-research-education-compliance/DomainGovernedArtifact])
+    (:primary-key :mext-research-education-compliance/entityId)
+    (:required [:mext-research-education-compliance/entityId :mext-research-education-compliance/policyCode :mext-research-education-compliance/policyTitleJa :mext-research-education-compliance/policyTitleEn :mext-research-education-compliance/version :mext-research-education-compliance/lastUpdated :mext-research-education-compliance/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance policy document within the MEXT compliance domain defining rules for the Research & Education Compliance Governor role."))
+
+  (relation :mext-research-education-compliance/operatorEligibleForProgram
+    (:from :mext-research-education-compliance/OperatorEntity)
+    (:to :mext-research-education-compliance/ResearchGrantProgram)
+    (:foreign-key :mext-research-education-compliance/entityId))
+
+  (relation :mext-research-education-compliance/programHasAccreditationRule
+    (:from :mext-research-education-compliance/ResearchGrantProgram)
+    (:to :mext-research-education-compliance/AccreditationRule)
+    (:foreign-key :mext-research-education-compliance/entityId))
+
+  (relation :mext-research-education-compliance/operatorAssessedBy
+    (:from :mext-research-education-compliance/OperatorEntity)
+    (:to :mext-research-education-compliance/ComplianceAssessment)
+    (:foreign-key :mext-research-education-compliance/entityId))
+
+  (relation :mext-research-education-compliance/assessmentCoversProgram
+    (:from :mext-research-education-compliance/ComplianceAssessment)
+    (:to :mext-research-education-compliance/ResearchGrantProgram)
+    (:foreign-key :mext-research-education-compliance/entityId))
+
+  (relation :mext-research-education-compliance/programHasSpendRecord
+    (:from :mext-research-education-compliance/ResearchGrantProgram)
+    (:to :mext-research-education-compliance/PublicSpendRecord)
+    (:foreign-key :mext-research-education-compliance/entityId))
+
+  (action :mext-research-education-compliance/initiate-eligibility-assessment
+    (:target :mext-research-education-compliance/ComplianceAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ComplianceAssessment record for an OperatorEntity against a ResearchGrantProgram, triggering the Research & Education Compliance Governor evaluation workflow."))
+
+  (action :mext-research-education-compliance/update-accreditation-rule-status
+    (:target :mext-research-education-compliance/AccreditationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the effective date, review interval, or mandatory flag on an AccreditationRule following a MEXT policy revision."))
+
+  (action :mext-research-education-compliance/record-public-spend-entry
+    (:target :mext-research-education-compliance/PublicSpendRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new public expenditure record against a ResearchGrantProgram for audit-ledger transparency."))
+
+  (action :mext-research-education-compliance/register-operator-entity
+    (:target :mext-research-education-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new incorporated operator into the compliance ontology with legal form, incorporation date, and activity flags."))
+
+  (action :mext-research-education-compliance/publish-governance-policy
+    (:target :mext-research-education-compliance/GovernancePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes or updates a governance policy version for the Research & Education Compliance Governor role."))
+
+)
