@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResearchGrantProgram } from './ResearchGrantProgram.js';
+import type { Iso3166JpnMextConceptNode } from './Iso3166JpnMextConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PublicSpendRecord {
+export namespace Iso3166JpnMextCrosswalkEdge {
   export type PropertyKeys =
-    | 'amountYen'
-    | 'auditLedgerRef'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAudited'
-    | 'programCode'
-    | 'recipientEntityId'
-    | 'spendDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly associatedProgram: $SingleLinkAccessor<ResearchGrantProgram>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnMextConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountYen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amountYen: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerRef'
+     *   display name: 'ConceptNodeId'
      */
-    readonly auditLedgerRef: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace PublicSpendRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace PublicSpendRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAudited'
+     *   display name: 'MappingRelation'
      */
-    readonly isAudited: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly programCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientEntityId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipientEntityId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpendDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly spendDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace PublicSpendRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PublicSpendRecord, PublicSpendRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMextCrosswalkEdge, Iso3166JpnMextCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicSpendRecord.Props = keyof PublicSpendRecord.Props,
-  > = $Osdk.Instance<PublicSpendRecord, OPTIONS, K>;
+    K extends keyof Iso3166JpnMextCrosswalkEdge.Props = keyof Iso3166JpnMextCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnMextCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicSpendRecord.Props = keyof PublicSpendRecord.Props,
+    K extends keyof Iso3166JpnMextCrosswalkEdge.Props = keyof Iso3166JpnMextCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PublicSpendRecord extends $ObjectTypeDefinition {
+export interface Iso3166JpnMextCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PublicSpendRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMextCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PublicSpendRecord.ObjectSet;
-    props: PublicSpendRecord.Props;
-    linksType: PublicSpendRecord.Links;
-    strictProps: PublicSpendRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PublicSpendRecord';
-    description: 'A record of public expenditure related to MEXT-administered programs, supporting transparency and audit-ledger requirements.';
-    displayName: 'Public Spend Record';
+    objectSet: Iso3166JpnMextCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnMextCrosswalkEdge.Props;
+    linksType: Iso3166JpnMextCrosswalkEdge.Links;
+    strictProps: Iso3166JpnMextCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnMextCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-MEXT concepts to external registries.';
+    displayName: 'ISO3166-JPN-MEXT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface PublicSpendRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      associatedProgram: $ObjectMetadata.Link<ResearchGrantProgram, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnMextConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmountYen'
+       *   display name: 'CanonicalTargetId'
        */
-      amountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerRef'
+       *   display name: 'ConceptNodeId'
        */
-      auditLedgerRef: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface PublicSpendRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface PublicSpendRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAudited'
+       *   display name: 'MappingRelation'
        */
-      isAudited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramCode'
+       *   display name: 'OntologyVerificationState'
        */
-      programCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientEntityId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipientEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpendDate'
+       *   display name: 'TargetConceptCode'
        */
-      spendDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface PublicSpendRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PublicSpendRecord';
+    rid: 'ri.Iso3166JpnMextCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PublicSpendRecord = {
+export const Iso3166JpnMextCrosswalkEdge = {
   type: 'object',
-  apiName: 'PublicSpendRecord',
+  apiName: 'Iso3166JpnMextCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PublicSpendRecord',
+    rid: 'ri.Iso3166JpnMextCrosswalkEdge',
   },
-} satisfies PublicSpendRecord & { internalDoNotUseMetadata: { rid: string } } as PublicSpendRecord;
+} satisfies Iso3166JpnMextCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMextCrosswalkEdge;
