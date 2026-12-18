@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResearchGrantProgram } from './ResearchGrantProgram.js';
-import type { ComplianceAssessment } from './ComplianceAssessment.js';
+import type { Iso3166JpnMextSchemeEntry } from './Iso3166JpnMextSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorEntity {
+export namespace Iso3166JpnMextReceipt {
   export type PropertyKeys =
-    | 'annualRevenueYen'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasEducationActivity'
-    | 'hasResearchActivity'
-    | 'incorporationDate'
-    | 'iso3166CountryCode'
-    | 'legalForm'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: ComplianceAssessment.ObjectSet;
-    readonly eligiblePrograms: ResearchGrantProgram.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnMextSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualRevenueYen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualRevenueYen: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
-     *   display name: 'HasEducationActivity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasEducationActivity: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasResearchActivity'
+     *   display name: 'ReceiptId'
      */
-    readonly hasResearchActivity: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IncorporationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly incorporationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166CountryCode'
+     *   display name: 'RootCid'
      */
-    readonly iso3166CountryCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalForm'
+     *   display name: 'SchemeEntryId'
      */
-    readonly legalForm: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace OperatorEntity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorEntity, OperatorEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMextReceipt, Iso3166JpnMextReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorEntity.Props = keyof OperatorEntity.Props,
-  > = $Osdk.Instance<OperatorEntity, OPTIONS, K>;
+    K extends keyof Iso3166JpnMextReceipt.Props = keyof Iso3166JpnMextReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnMextReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorEntity.Props = keyof OperatorEntity.Props,
+    K extends keyof Iso3166JpnMextReceipt.Props = keyof Iso3166JpnMextReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorEntity extends $ObjectTypeDefinition {
+export interface Iso3166JpnMextReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMextReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorEntity.ObjectSet;
-    props: OperatorEntity.Props;
-    linksType: OperatorEntity.Links;
-    strictProps: OperatorEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorEntity';
-    description: 'An already-incorporated operator (typically using cloud-itonami-iso3166-jpn for general Japan market entry) seeking MEXT compliance navigation.';
-    displayName: 'Operator Entity';
+    objectSet: Iso3166JpnMextReceipt.ObjectSet;
+    props: Iso3166JpnMextReceipt.Props;
+    linksType: Iso3166JpnMextReceipt.Links;
+    strictProps: Iso3166JpnMextReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnMextReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-MEXT.';
+    displayName: 'ISO3166-JPN-MEXT Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<ComplianceAssessment, true>;
-      eligiblePrograms: $ObjectMetadata.Link<ResearchGrantProgram, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnMextSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualRevenueYen'
+       *   display name: 'CanonicalTargetId'
        */
-      annualRevenueYen: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasEducationActivity'
+       *   display name: 'OntologyVerificationState'
        */
-      hasEducationActivity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasResearchActivity'
+       *   display name: 'ReceiptId'
        */
-      hasResearchActivity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncorporationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      incorporationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166CountryCode'
+       *   display name: 'RootCid'
        */
-      iso3166CountryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalForm'
+       *   display name: 'SchemeEntryId'
        */
-      legalForm: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorEntity';
+    rid: 'ri.Iso3166JpnMextReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorEntity = {
+export const Iso3166JpnMextReceipt = {
   type: 'object',
-  apiName: 'OperatorEntity',
+  apiName: 'Iso3166JpnMextReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorEntity',
+    rid: 'ri.Iso3166JpnMextReceipt',
   },
-} satisfies OperatorEntity & { internalDoNotUseMetadata: { rid: string } } as OperatorEntity;
+} satisfies Iso3166JpnMextReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMextReceipt;

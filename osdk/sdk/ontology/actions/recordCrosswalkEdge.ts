@@ -8,32 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateAccreditationRuleStatus {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    effectiveDate: {
-      displayName: 'EffectiveDate';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,32 +53,32 @@ export namespace updateAccreditationRuleStatus {
       nullable: false;
       type: 'string';
     };
-    isMandatory: {
-      displayName: 'IsMandatory';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    reviewIntervalMonths: {
-      displayName: 'ReviewIntervalMonths';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    ruleCode: {
-      displayName: 'RuleCode';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleDescriptionEn: {
-      displayName: 'RuleDescriptionEn';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleDescriptionJa: {
-      displayName: 'RuleDescriptionJa';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace updateAccreditationRuleStatus {
   };
 
   /**
-   * Updates the effective date, review interval, or mandatory flag on an AccreditationRule following a MEXT policy revision.
+   * Record a verified crosswalk edge from ISO3166-JPN-MEXT.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMandatory?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewIntervalMonths?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleDescriptionEn: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleDescriptionJa: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace updateAccreditationRuleStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the effective date, review interval, or mandatory flag on an AccreditationRule following a MEXT policy revision.
+     * Record a verified crosswalk edge from ISO3166-JPN-MEXT.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateAccreditationRuleStatus.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateAccreditationRuleStatus.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates the effective date, review interval, or mandatory flag on an AccreditationRule following a MEXT policy revision.
+ * Record a verified crosswalk edge from ISO3166-JPN-MEXT.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveDate]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMandatory]
- * @param {ActionParam.PrimitiveType<"integer">} [reviewIntervalMonths]
- * @param {ActionParam.PrimitiveType<"string">} ruleCode
- * @param {ActionParam.PrimitiveType<"string">} ruleDescriptionEn
- * @param {ActionParam.PrimitiveType<"string">} ruleDescriptionJa
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateAccreditationRuleStatus extends ActionDefinition<updateAccreditationRuleStatus.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateAccreditationRuleStatus';
-    description: 'Updates the effective date, review interval, or mandatory flag on an AccreditationRule following a MEXT policy revision.';
-    displayName: 'Update Accreditation Rule Status';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-JPN-MEXT.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      AccreditationRule: {
+      Iso3166JpnMextCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateAccreditationRuleStatus.ParamsDefinition;
-    rid: 'ri.action.update-accreditation-rule-status';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-accreditation-rule-status';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: updateAccreditationRuleStatus.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'updateAccreditationRuleStatus';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'update-accreditation-rule-status';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateAccreditationRuleStatus: updateAccreditationRuleStatus = {
-  apiName: 'updateAccreditationRuleStatus',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'update-accreditation-rule-status',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

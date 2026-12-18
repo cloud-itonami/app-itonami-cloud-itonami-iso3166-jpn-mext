@@ -1,22 +1,16 @@
-export {
-  initiateEligibilityAssessment,
-  publishGovernancePolicy,
-  recordPublicSpendEntry,
-  registerOperatorEntity,
-  updateAccreditationRuleStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AccreditationRule,
-  ComplianceAssessment,
-  GovernancePolicy,
-  OperatorEntity,
-  PublicSpendRecord,
-  ResearchGrantProgram,
+  RepositoryAnchor,
+  Iso3166JpnMextConceptNode,
+  Iso3166JpnMextCrosswalkEdge,
+  Iso3166JpnMextReceipt,
+  Iso3166JpnMextSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
